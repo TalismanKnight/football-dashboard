@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Football Team Manager</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Football Team Manager Dashboard</h1>
+    <input type="file" id="logoInput" onchange="uploadLogo()">
+<br>
+<img id="teamLogo" width="120">
+
+<button onclick="toggleTheme()">Toggle Theme</button>
+
+
+  </header>
+
+  <section id="player-section">
+    <h2>Add Player</h2>
+    <input type="text" id="playerName" placeholder="Player Name">
+    <input type="text" id="playerPosition" placeholder="Position">
+    <input type="number" id="jerseyNumber" placeholder="Jersey Number">
+    <button onclick="addPlayer()">Add Player</button>
+    <button onclick="clearAll()">Clear All</button>
+
+
+
+    <ul id="playerList"></ul>
+  </section>
+
+  <section id="formation-section">
+    <h2>Choose Formation</h2>
+    <select id="formationSelect" onchange="showFormation()">
+
+      <option>4-3-3</option>
+      <option>4-4-2</option>
+      <option>3-5-2</option>
+    </select>
+
+    <div id="formationDisplay"></div>
+  </section>
+
+  <section id="match-section">
+    <h2>Match Result</h2>
+    <input type="text" id="opponent" placeholder="Opponent Name">
+    <input type="number" id="goalsScored" placeholder="Goals Scored">
+    <input type="number" id="goalsConceded" placeholder="Goals Conceded">
+
+    <button onclick="saveMatch()">Save Result</button>
+
+  </section>
+
+  <section id="stats-section">
+    <h2>Team Stats</h2>
+    <p>Total Matches: <span id="totalMatches">0</span></p>
+    <p>Wins: <span id="wins">0</span></p>
+    <p>Draws: <span id="draws">0</span></p>
+    <p>Losses: <span id="losses">0</span></p>
+
+    <button onclick="exportPDF()">Export Report</button>
+
+
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
